@@ -1,0 +1,76 @@
+:root{--accent:#056DC7;--deep:#04549A;--ink:#121417;--sub:#565C65;--soft:#F1F4F8;--line:#DEE1E5;--gut:max(40px,calc((100% - 1312px)/2));--out:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box}body{margin:0;background:#000;color:var(--ink);font:400 17px/1.65 Pretendard,"맑은 고딕",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}img{display:block}a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.track:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pill{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;white-space:nowrap;transition:color .35s}
+.pill:before{content:"";position:absolute;z-index:-1;inset:0;background:var(--deep);border-radius:50% 50% 0 0/100% 100% 0 0;transform:translateY(101%);transition:transform .55s var(--out),border-radius .55s}
+.pill:hover:before,.pill:focus-visible:before{transform:none;border-radius:0}
+.pill.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #A5ABB1}.pill.line:before{background:var(--ink)}.pill.line:hover,.pill.line:focus-visible{color:#fff}
+.title{font-size:52px;line-height:1.28;font-weight:600;letter-spacing:-.03em}.kicker{font-size:18px;font-weight:600;margin-bottom:16px}
+.bar{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:36px;height:88px;padding:0 40px;white-space:nowrap;color:#fff;transition:transform .5s var(--out),background .3s,color .3s}
+.bar .logo{height:46px;margin-right:12px;transition:filter .3s}.bar nav{display:flex;gap:38px;font-size:17px;font-weight:600}
+.bar nav a{position:relative;padding:8px 0}.bar nav a:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--out)}
+.bar nav a:hover:after,.bar nav a[aria-current]:after{transform:none;transform-origin:left}
+/* 다른 메뉴에 올리면 현재 메뉴의 밑줄은 물러남 */
+.bar nav:has(a:hover) a[aria-current]:not(:hover):after{transform:scaleX(0);transform-origin:right}
+.bar .util{display:flex;gap:18px;margin-left:auto;font-size:14px}.bar .util a:hover{text-decoration:underline;text-underline-offset:4px}
+.bar.solid,.bar:hover{background:#fff;color:var(--ink)}.bar.solid .logo,.bar:hover .logo{filter:invert(1)}.bar.hide:not(:focus-within){transform:translateY(-100%)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;padding:14px 10px}.burger i{display:block;height:2px;background:currentColor;margin-bottom:5px}
+.hero{--min:640px;position:sticky;top:min(0px,calc(100svh - var(--min)));height:100svh;min-height:var(--min);overflow:hidden;background:#000;color:#fff}
+.hero .bg,.hero .img,.hero .shade{position:absolute;inset:0}.hero .img{inset:-14px;background:url(https://bbacdn.black-box.co.kr/img/home/main-banner.jpg) 100% 60%/cover}
+.hero .light{position:absolute;inset:0 auto 0 0;width:46%;background:radial-gradient(closest-side,rgba(190,220,255,.55),transparent);mix-blend-mode:overlay;opacity:0}
+.hero .shade{background:#000;opacity:0}
+.hero .copy{position:absolute;left:var(--gut);bottom:calc(50% - 90px);max-width:min(600px,42vw)}
+.hero h1{font-size:clamp(48px,5.4vw,88px);line-height:1.2;font-weight:600;letter-spacing:-.04em;white-space:nowrap}.hero h1 br{display:none}
+.hero h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding-right:.04em}.hero h1 i{display:inline-block;font-style:normal}.hero h1 span+span{margin-left:.2em}
+.hero .copy p{font-size:clamp(16px,1.35vw,20px);margin-top:20px;color:#E4E7EA}
+.join{position:absolute;inset:auto var(--gut) 40px;background:#fff;color:var(--ink);border-radius:16px;padding:26px 32px;display:flex;align-items:center;gap:10px}
+.join div{margin-right:auto}.join b{display:block;font-size:21px;line-height:1.4;font-weight:600;letter-spacing:-.02em}.join p{font-size:15px;color:var(--sub)}
+.join select,.join input{height:54px;border:1px solid #8F9298;border-radius:12px;background:#fff;color:var(--ink);padding:0 16px;font:inherit;font-size:16px}.join input{width:250px}.join input::placeholder{color:#666}
+.page{position:relative;z-index:1;background:#fff;border-radius:40px 40px 0 0}
+.how{padding:140px var(--gut) 150px}.how .head{display:grid;grid-template-columns:1fr auto;align-items:end}.how .kicker{grid-column:1/-1}.how h2 br{display:none}
+.how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:72px}.how li{padding:0 40px}.how li:first-child{padding-left:0}.how li+li{border-left:1px solid var(--line)}
+.how li img{width:104px;height:104px;margin-bottom:64px;transition:transform .6s var(--out)}.how li:hover img{transform:translateY(-10px)}
+.how h3{font-size:26px;font-weight:600;letter-spacing:-.025em;margin-bottom:8px}.how li p{color:var(--sub)}.m{display:none}
+/* 제목이 위에 머무는 동안 두 보고서가 그 아래에서 차례로 넘어감 */
+.rep-s{--h:236px;--p:0px;margin-top:-80px;background:#fff;padding-bottom:60px}.rep-s .head{position:sticky;top:0;z-index:2;height:var(--h);margin-bottom:var(--p);padding:100px var(--gut) 0;background:#fff}.rep-s .two{margin-top:calc(var(--p)*-1)}
+.rep{position:sticky;top:var(--h);background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:12px var(--gut) 60px}
+.rep .ph{overflow:hidden;border-radius:16px;aspect-ratio:4/3;order:2}.rep img{width:100%;height:100%;object-fit:cover}
+.rep h3{font-size:40px;line-height:1.3;font-weight:600;letter-spacing:-.035em;margin-bottom:16px}.rep p{color:var(--sub);font-size:18px;max-width:520px;margin-bottom:36px}
+.plan{position:relative;background:#fff;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:64px;padding:110px 0}
+.plan .l{padding:0 var(--gut);display:grid;grid-template-columns:1fr auto;align-items:end}.plan .l .kicker{grid-column:1/-1}.plan .l br{display:none}
+.plan .r{display:flex;gap:20px;width:max-content;padding:0 var(--gut)}
+.plan li{width:500px;height:340px;border-radius:16px;background:var(--soft);padding:40px;display:flex;flex-direction:column;transition:background .5s,color .5s}
+.plan h3{font-size:30px;line-height:1.36;font-weight:600;letter-spacing:-.03em;text-wrap:balance}.plan li p{margin-top:auto;font-size:17px}.plan li.on{background:var(--accent);color:#fff}
+.ins{position:relative;overflow:hidden;background:#000;color:#fff;padding:min(46vh,430px) var(--gut) 130px;text-align:center}
+.ins .ph{position:absolute;inset:0 0 auto;height:min(86vh,760px);background:linear-gradient(rgba(0,0,0,.1) 20%,#000 88%),url(https://bbacdn.black-box.co.kr/img/home/insurance-background.png) 50% 0/cover}
+.ins .top{position:relative}.ins .top p{max-width:480px;margin:20px auto 0;color:#DEE1E5}.ins h2 br{display:none}
+.ins ul{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:72px}.ins li{overflow:hidden;padding:4px 20px;font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-.015em}.ins li+li{border-left:1px solid #43474D}
+.ins li img{mix-blend-mode:screen;max-width:none;height:150px;margin:0 0 14px 50%;transform:translateX(-50%)}
+.rev{background:var(--soft);padding:140px 0 130px;overflow:hidden}.rev .head{padding:0 var(--gut);display:flex;align-items:end;justify-content:space-between}
+.arrows{display:flex;gap:8px}.arrows button{width:54px;height:54px;border-radius:50%;border:1px solid #A5ABB1;background:none;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}.arrows button:hover{background:var(--ink);color:#fff}.arrows svg{display:block;margin:auto}
+.track{display:flex;gap:20px;margin-top:56px;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none}.track::-webkit-scrollbar{display:none}
+.track article{flex:0 0 404px;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.track article img{width:100%;height:210px;object-fit:cover;pointer-events:none}
+.track article div{padding:32px;display:flex;flex-direction:column;flex:1}.track h3{font-size:21px;font-weight:600;line-height:1.45;letter-spacing:-.025em;margin-bottom:12px}.track article:not(:has(img)) h3{font-size:28px;line-height:1.4;margin-bottom:20px}.track p{color:var(--sub);font-size:16px}
+.track footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:28px;font-size:15px;font-weight:600}.track footer span+span{color:#F5A800;letter-spacing:2px}
+.foot{background:#1B2029;color:#BAC1C7;padding:64px var(--gut);font-size:14px;line-height:1.85}.foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;color:#fff;font-weight:600;font-size:16px;margin-bottom:24px}
+@media(min-width:769px) and (max-height:760px){.rep-s .head,.rep{position:relative;top:0}}
+/* 한 화면에 보고서 하나씩: 다음 보고서를 창 바로 아래에서 시작 */
+@media(min-width:769px) and (min-height:761px){.how{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center}.rep-s{position:relative;margin-top:0}.rep+.rep{margin-top:max(0px,calc(100vh - var(--h) - var(--p)))}}
+@media(max-width:1180px){.bar nav,.bar .util{display:none}.burger{display:block}.title{font-size:42px}.join{flex-wrap:wrap}.join div{width:100%;margin-bottom:8px}.join input{flex:1}.how li{padding:0 24px}.rep{gap:40px}.plan li{width:420px}}
+@media(max-width:768px){:root{--gut:20px}body{font-size:16px}.bar{height:68px;padding:0 20px}.bar .logo{height:38px;margin:0}
+.hero{--min:760px}.hero .img{background-image:url(https://bbacdn.black-box.co.kr/img/home/main-banner-mobile.jpg);background-position:50% 40%}.hero .copy{bottom:auto;top:92px;right:20px;max-width:none}.hero h1{font-size:42px}.hero .copy p{margin-top:10px}
+.join{inset:auto 16px 16px;padding:22px 20px 20px;flex-direction:column;align-items:stretch}.join div{margin-bottom:6px}.join b{font-size:19px}.join p{font-size:14px}.join input{width:100%;flex:none}.join select,.join input,.join .pill{height:50px;min-height:50px}
+.page{border-radius:24px 24px 0 0}.title{font-size:32px}.kicker{font-size:15px;margin-bottom:8px}
+.how{padding:88px 20px}.how .head{display:block}.how .head .pill{display:none}.how .m{display:flex;margin-top:32px}.how ol{grid-template-columns:minmax(0,1fr);margin-top:28px}
+.how li,.how li:first-child{display:grid;grid-template-columns:72px 1fr;column-gap:20px;padding:26px 0;align-items:center}.how li+li{border:0;border-top:1px solid var(--line)}.how li img{width:72px;height:72px;margin:0;grid-row:span 2}.how h3{font-size:20px;margin:0;align-self:end}.how li p{font-size:15px;align-self:start}
+.rep-s{margin-top:0;padding-bottom:80px}.rep-s .head{position:static;height:auto;padding:0 20px}.rep{position:static;min-height:0;display:block;padding:28px 20px 0}.rep+.rep{padding-top:56px}.rep .ph{margin-bottom:20px}.rep h3{font-size:24px;margin-bottom:6px}.rep p{font-size:16px;margin-bottom:20px}.rep .pill{width:100%}
+.plan{min-height:0;gap:36px;padding:80px 0}.plan .l{display:block}.plan .l br{display:inline}.plan .l .pill{width:100%;margin-top:24px}.plan .r{flex-direction:column;width:auto;gap:12px}.plan li{width:auto;height:auto;min-height:172px;padding:26px 24px}.plan h3{font-size:22px}.plan li p{font-size:15px;padding-top:20px}
+.ins{padding:260px 20px 76px}.ins .ph{height:440px}.ins h2 br{display:inline}.ins ul{grid-template-columns:minmax(0,1fr);margin-top:36px}.ins li,.ins li+li{border:0;border-top:1px solid #43474D;display:flex;align-items:center;text-align:left;padding:14px 0;font-size:17px}.ins li img{height:84px;margin:0 -50px 0 -68px;transform:none}
+.rev{padding:80px 0 72px}.arrows{display:none}.track{gap:12px;margin-top:28px;scroll-snap-type:x mandatory;scroll-padding:20px}.track article{flex-basis:300px;scroll-snap-align:start}.track article div{padding:24px}.track article:not(:has(img)) h3{font-size:23px}.foot{padding:44px 20px;font-size:13px}}
+@media(min-width:769px) and (orientation:portrait){.hero .copy{top:130px;bottom:auto;max-width:560px}}
+@media(max-width:768px){.hero .img{inset:-190px -14px 170px;background-size:cover}.hero .bg:after{content:"";position:absolute;inset:auto 0 150px;height:160px;background:linear-gradient(transparent,#000)}}
+@media(min-width:769px) and (min-aspect-ratio:3/2){.hero .img{background-position:0 60%}}
+@media(min-width:769px) and (max-aspect-ratio:3/2) and (orientation:landscape){.hero .bg:before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:45%;background:linear-gradient(90deg,#000 30%,transparent)}}
+@media(max-width:768px){.hero .bg:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:300px;background:linear-gradient(#000 62%,transparent)}}
+.hero .bg{isolation:isolate}
